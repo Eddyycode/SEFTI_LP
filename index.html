@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEFTI — AI-Powered Fiscal Automation for Teams</title>
+  <meta name="description"
+    content="Stop chasing receipts. SEFTI uses AI to extract, validate, and automate fiscal invoices for corporate and academic teams. Built for the Replit Build10 Hackathon." />
+  <meta name="theme-color" content="#F97316" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="SEFTI — Automate Your Fiscal Pipeline" />
+  <meta property="og:description"
+    content="The AI-powered expense tracker that turns messy tickets into structured, automated invoices." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- ======================== NAVBAR ======================== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="navbar-brand">
+        <img src="assets/logo.svg" alt="SEFTI Logo" />
+        <span>SEFTI</span>
+      </a>
+      <ul class="navbar-links" id="navLinks">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#tech">Stack</a></li>
+        <li><a href="dashboard.html" class="btn btn-primary">Start</a></li>
+      </ul>
+      <button class="navbar-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================== HERO ======================== -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Built for Replit Build10
+        </div>
+        <h1>
+          Stop Chasing Receipts.<br />
+          <span class="highlight">Automate Your Fiscal Pipeline.</span>
+        </h1>
+        <p>
+          The AI-powered expense tracker that turns messy tickets into structured,
+          automated invoices for corporate and academic teams.
+        </p>
+        <div class="hero-actions">
+          <a href="#cta" class="btn btn-primary" id="heroCta">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            Watch the Demo
+          </a>
+          <a href="#features" class="btn btn-secondary">
+            Explore Features
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-visual-container">
+          <div class="visual-before visual-card">
+            <span class="label">Before</span>
+            <img src="assets/receipt-before.png" alt="Crumpled receipt ticket" loading="eager" />
+          </div>
+          <div class="visual-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+            <span>SEFTI</span>
+          </div>
+          <div class="visual-after visual-card">
+            <span class="label">After</span>
+            <img src="assets/dashboard-after.png" alt="Clean extracted invoice dashboard" loading="eager" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== PROBLEM vs SOLUTION ======================== -->
+  <section class="problem-solution" id="problem">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Why SEFTI?</span>
+        <h2>The Expense Problem Is Real</h2>
+        <p>Every organization wastes hours chasing paper receipts and manually entering data. We fix that.</p>
+      </div>
+      <div class="comparison-grid">
+        <!-- OLD WAY -->
+        <div class="comparison-card old-way reveal">
+          <div class="card-icon">❌</div>
+          <h3>The Old Way</h3>
+          <ul>
+            <li>
+              <span class="icon">✕</span>
+              <span>Lost tickets stuffed in wallets and pockets for weeks</span>
+            </li>
+            <li>
+              <span class="icon">✕</span>
+              <span>Manual Excel data entry with constant typos and errors</span>
+            </li>
+            <li>
+              <span class="icon">✕</span>
+              <span>Rejected invoices due to wrong RFC or missing info</span>
+            </li>
+            <li>
+              <span class="icon">✕</span>
+              <span>No visibility into team spending until month-end</span>
+            </li>
+          </ul>
+        </div>
+        <!-- SEFTI WAY -->
+        <div class="comparison-card sefti-way reveal">
+          <div class="card-icon">🔥</div>
+          <h3>The SEFTI Way</h3>
+          <ul>
+            <li>
+              <span class="icon">✓</span>
+              <span>Instant OCR extraction — just snap a photo of any ticket</span>
+            </li>
+            <li>
+              <span class="icon">✓</span>
+              <span>Automated email requests for electronic invoices (CFDI)</span>
+            </li>
+            <li>
+              <span class="icon">✓</span>
+              <span>AI-validated RFC, amounts, and billing URLs with 99% accuracy</span>
+            </li>
+            <li>
+              <span class="icon">✓</span>
+              <span>Real-time budget synchronization across all teams</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== FEATURES ======================== -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Core Features</span>
+        <h2>Everything Your Fiscal Pipeline Needs</h2>
+        <p>Three powerful modules that handle the entire receipt-to-invoice lifecycle.</p>
+      </div>
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card reveal">
+          <div class="feature-icon"><span>🤖</span></div>
+          <h3>AI Fiscal Vision</h3>
+          <p>
+            Just snap a photo. We extract the total, RFC, and billing URL instantly
+            with unmatched accuracy using Claude's advanced vision capabilities.
+          </p>
+        </div>
+        <!-- Feature 2 -->
+        <div class="feature-card reveal">
+          <div class="feature-icon"><span>🚥</span></div>
+          <h3>The Fiscal Map</h3>
+          <p>
+            A crowdsourced traffic-light system. See instantly if a local cafe
+            offers frictionless billing (Green) or manual headaches (Red).
+          </p>
+        </div>
+        <!-- Feature 3 -->
+        <div class="feature-card reveal">
+          <div class="feature-icon"><span>📊</span></div>
+          <h3>Smart Budgets</h3>
+          <p>
+            Allocate funds to teams and track every penny in real-time. Perfect
+            for events, travel, and university field trips.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== TECH STACK ======================== -->
+  <section class="tech-stack" id="tech">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Under the Hood</span>
+        <h2>Engineered for Scale</h2>
+        <p>Built on a modern, production-ready stack designed to handle real workloads.</p>
+      </div>
+      <div class="tech-grid">
+        <!-- Replit -->
+        <div class="tech-card reveal">
+          <div class="tech-logo">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <path d="M2 6a4 4 0 014-4h5v8H6a4 4 0 01-4-4z" fill="#F26522" />
+              <path d="M11 2h5a4 4 0 014 4v4h-9V2z" fill="#E8760A" />
+              <path d="M11 10h9v4a4 4 0 01-4 4h-5v-8z" fill="#F26522" />
+              <path d="M2 14a4 4 0 014-4h5v8H6a4 4 0 01-4-4z" fill="#E8760A" />
+              <path d="M11 18h5a4 4 0 004-4v-4h-9v8z" fill="#F97316" opacity="0.7" />
+            </svg>
+          </div>
+          <h4>Replit</h4>
+          <p>Deployment & AI Agents</p>
+        </div>
+        <!-- Anthropic Claude -->
+        <div class="tech-card reveal">
+          <div class="tech-logo">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3L3 8v8l9 5 9-5V8l-9-5z" stroke="#D4A574" stroke-width="1.5" fill="none" />
+              <path d="M12 8l-5 3v5l5 3 5-3v-5l-5-3z" fill="#D4A574" opacity="0.3" />
+              <circle cx="12" cy="13" r="2" fill="#D4A574" />
+            </svg>
+          </div>
+          <h4>Anthropic Claude</h4>
+          <p>AI Vision & Extraction</p>
+        </div>
+        <!-- Supabase -->
+        <div class="tech-card reveal">
+          <div class="tech-logo">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M13.5 21.5c-.3.4-.9.1-.9-.4V14h6.7c.7 0 1.1-.8.6-1.3L11.5 2.5c-.3-.4-.9-.1-.9.4V10H3.9c-.7 0-1.1.8-.6 1.3l8.2 10.2z"
+                fill="#3ECF8E" />
+            </svg>
+          </div>
+          <h4>Supabase</h4>
+          <p>PostgreSQL Database</p>
+        </div>
+        <!-- Next.js / Vercel -->
+        <div class="tech-card reveal">
+          <div class="tech-logo">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L2 19.5h20L12 2z" fill="white" />
+              <path d="M12 2v14" stroke="#111" stroke-width="1.5" />
+            </svg>
+          </div>
+          <h4>Next.js & Vercel</h4>
+          <p>Frontend & Edge Hosting</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== FINAL CTA ======================== -->
+  <section class="final-cta" id="cta">
+    <div class="container reveal">
+      <h2>Ready to Modernize<br />Your Expenses?</h2>
+      <p>Join the next generation of fiscal automation. No more paper chaos.</p>
+      <a href="dashboard.html" class="btn btn-primary" id="earlyAccess">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 2L11 13" />
+          <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+        </svg>
+        Request Early Access
+      </a>
+    </div>
+  </section>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="footer">
+    <div class="container">
+      <p>Built with <span class="heart">♥</span> for the <strong>Replit Build10 Hackathon</strong> · 2026</p>
+    </div>
+  </footer>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+
+</html>

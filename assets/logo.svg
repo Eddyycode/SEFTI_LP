@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" fill="none">
+  <!-- Geometric interlocking cube logo - SEFTI brand -->
+  <!-- Top hexagon -->
+  <path d="M200 20 L280 66 L280 158 L200 204 L120 158 L120 66 Z" fill="#E8760A" />
+  <!-- Bottom-left hexagon -->
+  <path d="M120 158 L200 204 L200 296 L120 342 L40 296 L40 204 Z" fill="#E8760A" />
+  <!-- Bottom-right hexagon -->
+  <path d="M280 158 L360 204 L360 296 L280 342 L200 296 L200 204 Z" fill="#E8760A" />
+
+  <!-- Inner cube face - top -->
+  <path d="M200 120 L250 148 L200 176 L150 148 Z" fill="#FFFFFF" />
+  <!-- Inner cube face - left -->
+  <path d="M150 148 L200 176 L200 232 L150 204 Z" fill="#F0F0F0" />
+  <!-- Inner cube face - right -->
+  <path d="M250 148 L200 176 L200 232 L250 204 Z" fill="#FFFFFF" opacity="0.85" />
+
+  <!-- Interlocking channel cuts (white gaps creating the woven effect) -->
+  <!-- Top-left gap -->
+  <path d="M140 80 L160 68 L160 130 L140 142 Z" fill="#FFFFFF" />
+  <path d="M140 80 L180 80 L160 92 L140 92 Z" fill="#FFFFFF" />
+  <!-- Top-right gap -->
+  <path d="M260 80 L240 68 L240 130 L260 142 Z" fill="#FFFFFF" />
+  <path d="M260 80 L220 80 L240 92 L260 92 Z" fill="#FFFFFF" />
+  <!-- Bottom channel -->
+  <path d="M185 250 L215 250 L215 310 L185 310 Z" fill="#FFFFFF" />
+  <!-- Left channel -->
+  <path d="M70 220 L100 205 L140 228 L110 243 Z" fill="#FFFFFF" />
+  <!-- Right channel -->
+  <path d="M330 220 L300 205 L260 228 L290 243 Z" fill="#FFFFFF" />
+
+  <!-- Connecting bridges -->
+  <path d="M160 192 L140 204 L140 250 L160 238 Z" fill="#E8760A" />
+  <path d="M240 192 L260 204 L260 250 L240 238 Z" fill="#E8760A" />
+</svg>

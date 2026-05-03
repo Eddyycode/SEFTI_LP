@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SETFI — Dashboard Principal</title>
+  <meta name="description"
+    content="Panel principal de SETFI: captura de tickets con IA, semáforo fiscal y control de presupuesto en tiempo real." />
+  <meta name="theme-color" content="#F97316" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    /* ============================================================
+       SETFI Dashboard — Design System
+       Minimalist, geometric, B2B SaaS aesthetic
+       ============================================================ */
+    :root {
+      --orange-500: #F97316;
+      --orange-600: #EA670C;
+      --orange-100: #FFF4E6;
+      --orange-50: #FFFBF5;
+      --gray-900: #1A1A2E;
+      --gray-800: #2D2D44;
+      --gray-700: #3F3F5A;
+      --gray-600: #52525B;
+      --gray-500: #6B7280;
+      --gray-400: #9CA3AF;
+      --gray-300: #D1D5DB;
+      --gray-200: #E5E7EB;
+      --gray-100: #F3F4F6;
+      --gray-50: #F9FAFB;
+      --white: #FFFFFF;
+      --red-500: #EF4444;
+      --red-100: #FEE2E2;
+      --green-500: #22C55E;
+      --green-100: #DCFCE7;
+      --amber-500: #F59E0B;
+      --amber-100: #FEF3C7;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-sm: 6px;
+      --radius: 8px;
+      --radius-lg: 12px;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    body {
+      font-family: var(--font);
+      color: var(--gray-900);
+      background: var(--white);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    img, svg { display: block; }
+
+    /* ---------- Layout shell ---------- */
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ============================================================
+       1. HEADER / NAVBAR
+       ============================================================ */
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 32px;
+      height: 72px;
+    }
+
+    /* Logo */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--gray-900);
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-sm);
+      position: relative;
+    }
+
+    .brand-mark::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      background: var(--orange-500);
+      border-radius: 2px;
+    }
+
+    .brand-mark span {
+      position: relative;
+      z-index: 1;
+      color: var(--white);
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.04em;
+      color: var(--gray-900);
+    }
+
+    .brand-name b { color: var(--orange-500); }
+
+    /* Budget indicator */
+    .budget {
+      max-width: 480px;
+      width: 100%;
+      justify-self: center;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 10px 16px;
+    }
+
+    .budget-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .budget-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .budget-label .lucide {
+      color: var(--orange-500);
+    }
+
+    .budget-value {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .budget-value .of {
+      color: var(--gray-400);
+      font-weight: 500;
+    }
+
+    .progress {
+      height: 4px;
+      background: var(--gray-200);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--orange-500);
+      width: 88%;
+      transition: width 0.6s ease;
+    }
+
+    /* Profile */
+    .profile-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px 6px 6px;
+      border: 1px solid var(--gray-200);
+      border-radius: 999px;
+      background: var(--white);
+      transition: all var(--transition);
+      color: var(--gray-800);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .profile-btn:hover {
+      border-color: var(--gray-300);
+      background: var(--gray-50);
+    }
+
+    .profile-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gray-900);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    /* ============================================================
+       MAIN GRID
+       ============================================================ */
+    .main {
+      padding: 32px 0 64px;
+    }
+
+    .page-header {
+      margin-bottom: 28px;
+    }
+
+    .page-header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--gray-900);
+      margin-bottom: 4px;
+    }
+
+    .page-header p {
+      color: var(--gray-500);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+
+    /* Generic card */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--gray-900);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-title .lucide {
+      color: var(--orange-500);
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: var(--gray-500);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       2. UPLOADER (Drag & Drop)
+       ============================================================ */
+    .uploader {
+      grid-column: span 5;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--gray-300);
+      border-radius: var(--radius-lg);
+      padding: 36px 24px;
+      text-align: center;
+      transition: all var(--transition);
+      background: var(--gray-50);
+      cursor: pointer;
+    }
+
+    .dropzone:hover, .dropzone.dragging {
+      border-color: var(--orange-500);
+      background: var(--orange-50);
+    }
+
+    .dropzone-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      display: grid;
+      place-items: center;
+      transition: all var(--transition);
+    }
+
+    .dropzone:hover .dropzone-icon,
+    .dropzone.dragging .dropzone-icon {
+      background: var(--orange-500);
+      border-color: var(--orange-500);
+    }
+
+    .dropzone-icon .lucide {
+      color: var(--gray-700);
+      width: 28px;
+      height: 28px;
+      transition: color var(--transition);
+    }
+
+    .dropzone:hover .dropzone-icon .lucide,
+    .dropzone.dragging .dropzone-icon .lucide {
+      color: var(--white);
+    }
+
+    .dropzone h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .dropzone-hint {
+      font-size: 0.85rem;
+      color: var(--gray-500);
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all var(--transition);
+      letter-spacing: -0.01em;
+    }
+
+    .btn-primary {
+      background: var(--orange-500);
+      color: var(--white);
+      box-shadow: 0 1px 2px rgba(249, 115, 22, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--orange-600);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    }
+
+    .btn-primary .lucide {
+      width: 16px;
+      height: 16px;
+    }
+
+    .ai-note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      color: var(--gray-600);
+      line-height: 1.55;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .ai-note .lucide {
+      flex-shrink: 0;
+      color: var(--orange-500);
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+    }
+
+    .ai-note b { color: var(--gray-900); font-weight: 700; }
+
+    /* ============================================================
+       3. FISCAL TRAFFIC LIGHT (Map)
+       ============================================================ */
+    .fiscal-map {
+      grid-column: span 7;
+    }
+
+    .map-body {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+    }
+
+    /* Map placeholder */
+    .map-canvas {
+      position: relative;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+
+    .map-canvas svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .map-grid line {
+      stroke: var(--gray-200);
+      stroke-width: 1;
+    }
+
+    .map-block {
+      fill: var(--gray-100);
+      stroke: var(--gray-200);
+      stroke-width: 1;
+    }
+
+    .map-road {
+      fill: var(--white);
+      stroke: var(--gray-200);
+      stroke-width: 1;
+    }
+
+    .map-pin {
+      cursor: pointer;
+      transition: transform var(--transition);
+    }
+
+    .map-pin:hover {
+      transform: scale(1.15);
+      transform-origin: center;
+    }
+
+    .pin-green { fill: var(--green-500); }
+    .pin-red { fill: var(--red-500); }
+    .pin-amber { fill: var(--amber-500); }
+
+    .pin-stem {
+      stroke: var(--gray-900);
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    /* Legend */
+    .map-legend {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gray-700);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
+
+    .legend-dot.green { background: var(--green-500); }
+    .legend-dot.red { background: var(--red-500); }
+
+    /* Business list */
+    .biz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .biz-list-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gray-500);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .biz {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      background: var(--white);
+      transition: all var(--transition);
+    }
+
+    .biz:hover {
+      border-color: var(--gray-300);
+      background: var(--gray-50);
+    }
+
+    .biz-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      background: var(--gray-100);
+      display: grid;
+      place-items: center;
+    }
+
+    .biz-icon .lucide {
+      width: 18px;
+      height: 18px;
+      color: var(--gray-700);
+    }
+
+    .biz-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .biz-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .biz-meta {
+      font-size: 0.78rem;
+      color: var(--gray-500);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .badge-green {
+      background: var(--green-100);
+      color: #15803d;
+    }
+
+    .badge-red {
+      background: var(--red-100);
+      color: #b91c1c;
+    }
+
+    .badge-amber {
+      background: var(--amber-100);
+      color: #b45309;
+    }
+
+    .badge .lucide {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* ============================================================
+       4. INVOICE HISTORY
+       ============================================================ */
+    .history {
+      grid-column: span 12;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 -24px -24px;
+      padding: 0 24px 24px;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .table thead th {
+      text-align: left;
+      padding: 10px 16px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gray-500);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--gray-200);
+      background: var(--gray-50);
+    }
+
+    .table thead th:first-child { border-top-left-radius: var(--radius); }
+    .table thead th:last-child { border-top-right-radius: var(--radius); text-align: right; }
+
+    .table tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--gray-100);
+      color: var(--gray-800);
+      vertical-align: middle;
+    }
+
+    .table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table tbody tr {
+      transition: background var(--transition);
+    }
+
+    .table tbody tr:hover {
+      background: var(--gray-50);
+    }
+
+    .table .col-date {
+      font-variant-numeric: tabular-nums;
+      color: var(--gray-600);
+      font-weight: 500;
+      white-space: nowrap;
+      width: 1%;
+    }
+
+    .table .col-concept {
+      font-weight: 600;
+      color: var(--gray-900);
+    }
+
+    .table .col-concept-meta {
+      display: block;
+      font-weight: 500;
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      margin-top: 2px;
+    }
+
+    .table .col-amount {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--gray-900);
+    }
+
+    .table .col-status {
+      text-align: right;
+      width: 1%;
+      white-space: nowrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .status-success {
+      background: var(--orange-100);
+      color: var(--orange-600);
+    }
+
+    .status-pending {
+      background: var(--gray-100);
+      color: var(--gray-700);
+    }
+
+    .status-failed {
+      background: var(--red-100);
+      color: #b91c1c;
+    }
+
+    .status-pill .lucide {
+      width: 14px;
+      height: 14px;
+    }
+
+    .spinner {
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--gray-300);
+      border-top-color: var(--gray-700);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .view-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--orange-500);
+      transition: gap var(--transition);
+    }
+
+    .view-all:hover {
+      gap: 8px;
+    }
+
+    .view-all .lucide {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .topbar-inner {
+        grid-template-columns: auto 1fr auto;
+        gap: 16px;
+      }
+      .uploader, .fiscal-map { grid-column: span 12; }
+      .map-body { grid-template-columns: 1fr; }
+      .map-canvas { aspect-ratio: 16 / 9; }
+    }
+
+    @media (max-width: 768px) {
+      .topbar-inner {
+        height: auto;
+        padding: 14px 0;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "brand profile"
+          "budget budget";
+        gap: 14px;
+      }
+      .brand { grid-area: brand; }
+      .profile-btn { grid-area: profile; }
+      .budget { grid-area: budget; max-width: none; }
+
+      .page-header h1 { font-size: 1.4rem; }
+      .grid { gap: 16px; }
+      .card { padding: 18px; }
+      .table-wrap { margin: 0 -18px -18px; padding: 0 18px 18px; }
+      .dropzone { padding: 28px 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .shell { padding: 0 16px; }
+      .profile-btn span { display: none; }
+      .profile-btn { padding: 4px; border-radius: 50%; }
+    }
+
+    /* sr-only */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ============================================================
+       MODAL
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 26, 46, 0.5);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--gray-900);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-title .lucide { color: var(--orange-500); }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      color: var(--gray-500);
+      transition: all var(--transition);
+    }
+
+    .modal-close:hover {
+      background: var(--gray-100);
+      color: var(--gray-900);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gray-700);
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--gray-900);
+      background: var(--white);
+      transition: all var(--transition);
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--orange-500);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+      justify-content: flex-end;
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--gray-700);
+      border: 1px solid var(--gray-200);
+    }
+
+    .btn-secondary:hover {
+      background: var(--gray-50);
+      border-color: var(--gray-300);
+    }
+
+    .btn-danger {
+      background: var(--red-100);
+      color: #b91c1c;
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    /* Location editor inline */
+    .loc-edit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.85rem;
+      color: var(--orange-500);
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+    }
+
+    .loc-edit-btn:hover { background: var(--orange-50); }
+    .loc-edit-btn .lucide { width: 13px; height: 13px; }
+
+    /* Add-business button */
+    .biz-add-btn {
+      width: 100%;
+      padding: 10px;
+      border: 1px dashed var(--gray-300);
+      border-radius: var(--radius);
+      color: var(--gray-600);
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .biz-add-btn:hover {
+      border-color: var(--orange-500);
+      color: var(--orange-500);
+      background: var(--orange-50);
+    }
+
+    .biz-add-btn .lucide { width: 14px; height: 14px; }
+
+    /* Removable biz item */
+    .biz-remove {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      color: var(--gray-400);
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+
+    .biz-remove:hover { background: var(--red-100); color: #b91c1c; }
+    .biz-remove .lucide { width: 14px; height: 14px; }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--gray-500);
+      font-size: 0.88rem;
+    }
+
+    .empty-state .lucide {
+      width: 32px;
+      height: 32px;
+      margin: 0 auto 10px;
+      color: var(--gray-300);
+    }
+
+    /* Delete invoice button */
+    .invoice-delete {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      display: inline-grid;
+      place-items: center;
+      color: var(--gray-400);
+      transition: all var(--transition);
+      margin-left: 8px;
+    }
+
+    .invoice-delete:hover { background: var(--red-100); color: #b91c1c; }
+    .invoice-delete .lucide { width: 14px; height: 14px; }
+  </style>
+</head>
+
+<body>
+  <!-- ============================================================
+       1. HEADER / TOPBAR
+       ============================================================ -->
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a href="index.html" class="brand" aria-label="SETFI inicio">
+        <span class="brand-mark"><span>S</span></span>
+        <span class="brand-name">SET<b>FI</b></span>
+      </a>
+
+      <div class="budget" role="region" aria-label="Presupuesto">
+        <div class="budget-row">
+          <span class="budget-label">
+            <i data-lucide="wallet"></i>
+            Presupuesto Restante
+          </span>
+          <span class="budget-value">
+            $8,800 <span class="of">/ $10,000 MXN</span>
+          </span>
+        </div>
+        <div class="progress" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"
+          aria-label="88% de presupuesto restante">
+          <div class="progress-bar" style="width: 88%;"></div>
+        </div>
+      </div>
+
+      <button class="profile-btn" id="profileBtn" aria-label="Perfil de usuario">
+        <span class="profile-avatar" id="profileAvatar" aria-hidden="true">JM</span>
+        <span id="profileName">Mi Perfil</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN
+       ============================================================ -->
+  <main class="main">
+    <div class="shell">
+      <div class="page-header">
+        <h1>Dashboard Principal</h1>
+        <p>Resumen de actividad fiscal y captura inteligente de tickets.</p>
+      </div>
+
+      <div class="grid">
+        <!-- ============================================================
+             2. UPLOADER (Drag & Drop)
+             ============================================================ -->
+        <section class="card uploader" aria-labelledby="uploader-title">
+          <div class="card-header">
+            <h2 class="card-title" id="uploader-title">
+              <i data-lucide="scan-line"></i>
+              Captura de Ticket
+            </h2>
+          </div>
+
+          <div class="dropzone" id="dropzone" role="button" tabindex="0"
+            aria-label="Arrastra y suelta un ticket aquí, o haz clic para escanear">
+            <div class="dropzone-icon">
+              <i data-lucide="camera"></i>
+            </div>
+            <h3>Arrastra y suelta tu ticket aquí</h3>
+            <p class="dropzone-hint">o usa la cámara para escanear en el momento</p>
+            <button class="btn btn-primary" type="button" id="scanBtn">
+              <i data-lucide="scan"></i>
+              Escanear Ticket
+            </button>
+            <input type="file" id="fileInput" accept="image/*,application/pdf" multiple class="sr-only" />
+          </div>
+
+          <div class="ai-note">
+            <i data-lucide="sparkles"></i>
+            <span>
+              Soporta imágenes, PDFs o captura directa.
+              <b>La IA extraerá el RFC y el Total automáticamente.</b>
+            </span>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             3. FISCAL TRAFFIC LIGHT (Map)
+             ============================================================ -->
+        <section class="card fiscal-map" aria-labelledby="map-title">
+          <div class="card-header">
+            <h2 class="card-title" id="map-title">
+              <i data-lucide="map-pin"></i>
+              Semáforo Fiscal
+            </h2>
+            <button class="loc-edit-btn" id="locEditBtn" type="button">
+              <i data-lucide="map-pin"></i>
+              <span id="locDisplay">Coyoacán, CDMX</span>
+              <i data-lucide="pencil"></i>
+            </button>
+          </div>
+
+          <div class="map-body">
+            <div class="map-canvas" aria-label="Mapa de negocios cercanos con su estado de facturación">
+              <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Background grid -->
+                <g class="map-grid">
+                  <line x1="0" y1="60" x2="400" y2="60" />
+                  <line x1="0" y1="120" x2="400" y2="120" />
+                  <line x1="0" y1="180" x2="400" y2="180" />
+                  <line x1="0" y1="240" x2="400" y2="240" />
+                  <line x1="80" y1="0" x2="80" y2="300" />
+                  <line x1="160" y1="0" x2="160" y2="300" />
+                  <line x1="240" y1="0" x2="240" y2="300" />
+                  <line x1="320" y1="0" x2="320" y2="300" />
+                </g>
+
+                <!-- City blocks -->
+                <rect class="map-block" x="10" y="10" width="60" height="40" />
+                <rect class="map-block" x="90" y="10" width="60" height="40" />
+                <rect class="map-block" x="170" y="10" width="60" height="40" />
+                <rect class="map-block" x="250" y="10" width="60" height="40" />
+                <rect class="map-block" x="330" y="10" width="60" height="40" />
+
+                <rect class="map-block" x="10" y="70" width="60" height="40" />
+                <rect class="map-block" x="170" y="70" width="60" height="40" />
+                <rect class="map-block" x="250" y="70" width="60" height="40" />
+                <rect class="map-block" x="330" y="70" width="60" height="40" />
+
+                <rect class="map-block" x="10" y="130" width="60" height="40" />
+                <rect class="map-block" x="90" y="130" width="60" height="40" />
+                <rect class="map-block" x="170" y="130" width="60" height="40" />
+                <rect class="map-block" x="330" y="130" width="60" height="40" />
+
+                <rect class="map-block" x="10" y="190" width="60" height="40" />
+                <rect class="map-block" x="90" y="190" width="60" height="40" />
+                <rect class="map-block" x="250" y="190" width="60" height="40" />
+                <rect class="map-block" x="330" y="190" width="60" height="40" />
+
+                <!-- Highlighted main road (horizontal) -->
+                <rect x="0" y="115" width="400" height="10" fill="#FFFBF5" stroke="#F97316" stroke-width="0.5"
+                  stroke-dasharray="4 4" />
+
+                <!-- Pins -->
+                <!-- Pin 1: Red (Café El Jarocho) -->
+                <g class="map-pin" transform="translate(110, 100)">
+                  <path class="pin-stem" d="M0,0 V18" />
+                  <circle class="pin-red" cx="0" cy="-4" r="9" />
+                  <circle cx="0" cy="-4" r="3" fill="white" />
+                </g>
+
+                <!-- Pin 2: Green (Starbucks) -->
+                <g class="map-pin" transform="translate(280, 160)">
+                  <path class="pin-stem" d="M0,0 V18" />
+                  <circle class="pin-green" cx="0" cy="-4" r="9" />
+                  <circle cx="0" cy="-4" r="3" fill="white" />
+                </g>
+
+                <!-- Pin 3: Amber (Mercado Local) -->
+                <g class="map-pin" transform="translate(200, 215)">
+                  <path class="pin-stem" d="M0,0 V18" />
+                  <circle class="pin-amber" cx="0" cy="-4" r="9" />
+                  <circle cx="0" cy="-4" r="3" fill="white" />
+                </g>
+
+                <!-- Pin 4: Green -->
+                <g class="map-pin" transform="translate(50, 200)">
+                  <path class="pin-stem" d="M0,0 V18" />
+                  <circle class="pin-green" cx="0" cy="-4" r="9" />
+                  <circle cx="0" cy="-4" r="3" fill="white" />
+                </g>
+
+                <!-- Pin 5: Red -->
+                <g class="map-pin" transform="translate(340, 80)">
+                  <path class="pin-stem" d="M0,0 V18" />
+                  <circle class="pin-red" cx="0" cy="-4" r="9" />
+                  <circle cx="0" cy="-4" r="3" fill="white" />
+                </g>
+              </svg>
+
+              <div class="map-legend">
+                <span class="legend-item">
+                  <span class="legend-dot green" aria-hidden="true"></span>
+                  Facturación Automática Rápida
+                </span>
+                <span class="legend-item">
+                  <span class="legend-dot red" aria-hidden="true"></span>
+                  Facturación Manual / Lenta
+                </span>
+              </div>
+            </div>
+
+            <!-- Business list -->
+            <div>
+              <p class="biz-list-title">Negocios cercanos</p>
+              <ul class="biz-list" id="bizList"></ul>
+              <button class="biz-add-btn" id="bizAddBtn" type="button">
+                <i data-lucide="plus"></i>
+                Agregar negocio cercano
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             4. INVOICE HISTORY
+             ============================================================ -->
+        <section class="card history" aria-labelledby="history-title">
+          <div class="card-header">
+            <h2 class="card-title" id="history-title">
+              <i data-lucide="receipt"></i>
+              Historial de Facturas
+            </h2>
+            <a href="#" class="view-all">
+              Ver todo
+              <i data-lucide="arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Concepto</th>
+                  <th scope="col">Monto</th>
+                  <th scope="col">Estado</th>
+                </tr>
+              </thead>
+              <tbody id="invoiceTbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       MODALS
+       ============================================================ -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="profileModalTitle">
+          <i data-lucide="user-cog"></i>
+          Mi Perfil
+        </h3>
+        <button class="modal-close" data-close type="button" aria-label="Cerrar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="profileForm">
+        <div class="form-group">
+          <label for="pf-name">Nombre completo</label>
+          <input class="form-input" id="pf-name" type="text" placeholder="Ej. Juan Martínez" required />
+        </div>
+        <div class="form-group">
+          <label for="pf-rfc">RFC</label>
+          <input class="form-input" id="pf-rfc" type="text" placeholder="XAXX010101000" maxlength="13" />
+        </div>
+        <div class="form-group">
+          <label for="pf-email">Correo electrónico</label>
+          <input class="form-input" id="pf-email" type="email" placeholder="tu@correo.com" />
+        </div>
+        <div class="form-group">
+          <label for="pf-budget">Presupuesto mensual (MXN)</label>
+          <input class="form-input" id="pf-budget" type="number" min="0" step="100" placeholder="10000" />
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" data-close>Cancelar</button>
+          <button class="btn btn-primary" type="submit">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="locModal" role="dialog" aria-modal="true" aria-labelledby="locModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="locModalTitle">
+          <i data-lucide="map-pin"></i>
+          Mi Ubicación
+        </h3>
+        <button class="modal-close" data-close type="button" aria-label="Cerrar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="locForm">
+        <div class="form-group">
+          <label for="lc-colonia">Colonia / Zona</label>
+          <input class="form-input" id="lc-colonia" type="text" placeholder="Ej. Coyoacán" required />
+        </div>
+        <div class="form-group">
+          <label for="lc-ciudad">Ciudad / Estado</label>
+          <input class="form-input" id="lc-ciudad" type="text" placeholder="Ej. CDMX" required />
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" data-close>Cancelar</button>
+          <button class="btn btn-primary" type="submit">Guardar ubicación</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="bizModal" role="dialog" aria-modal="true" aria-labelledby="bizModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="bizModalTitle">
+          <i data-lucide="store"></i>
+          Agregar negocio cercano
+        </h3>
+        <button class="modal-close" data-close type="button" aria-label="Cerrar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="bizForm">
+        <div class="form-group">
+          <label for="bz-name">Nombre del negocio</label>
+          <input class="form-input" id="bz-name" type="text" placeholder="Ej. Café Avellaneda" required />
+        </div>
+        <div class="form-group">
+          <label for="bz-address">Dirección</label>
+          <input class="form-input" id="bz-address" type="text" placeholder="Ej. Higuera 40" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bz-distance">Distancia (m)</label>
+            <input class="form-input" id="bz-distance" type="number" min="0" step="10" placeholder="350" required />
+          </div>
+          <div class="form-group">
+            <label for="bz-type">Tipo</label>
+            <select class="form-select" id="bz-type">
+              <option value="coffee">Café</option>
+              <option value="store">Tienda / Mercado</option>
+              <option value="utensils">Restaurante</option>
+              <option value="fuel">Gasolinera</option>
+              <option value="building">Otro</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bz-status">Estado de facturación</label>
+          <select class="form-select" id="bz-status">
+            <option value="green">Auto — Rápida</option>
+            <option value="amber">Variable</option>
+            <option value="red">Manual / Lenta</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" data-close>Cancelar</button>
+          <button class="btn btn-primary" type="submit">Agregar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="invoiceModal" role="dialog" aria-modal="true" aria-labelledby="invoiceModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="invoiceModalTitle">
+          <i data-lucide="receipt"></i>
+          Datos del ticket
+        </h3>
+        <button class="modal-close" data-close type="button" aria-label="Cerrar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="invoiceForm">
+        <div class="form-group">
+          <label for="iv-concept">Concepto / Negocio</label>
+          <input class="form-input" id="iv-concept" type="text" placeholder="Ej. Starbucks Coyoacán" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="iv-rfc">RFC del emisor</label>
+            <input class="form-input" id="iv-rfc" type="text" placeholder="XAXX010101000" />
+          </div>
+          <div class="form-group">
+            <label for="iv-amount">Monto (MXN)</label>
+            <input class="form-input" id="iv-amount" type="number" min="0" step="0.01" placeholder="248.00" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="iv-date">Fecha</label>
+            <input class="form-input" id="iv-date" type="date" required />
+          </div>
+          <div class="form-group">
+            <label for="iv-status">Estado</label>
+            <select class="form-select" id="iv-status">
+              <option value="success">Facturado</option>
+              <option value="pending">En proceso</option>
+              <option value="failed">Requiere atención</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="iv-note">Nota (opcional)</label>
+          <input class="form-input" id="iv-note" type="text" placeholder="Café y desayuno" />
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" data-close>Cancelar</button>
+          <button class="btn btn-primary" type="submit">Guardar factura</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // STATE — persistido en localStorage (sin backend)
+    // ============================================================
+    const KEY = 'sefti_state_v1';
+    const defaultState = {
+      profile: { name: 'Juan Martínez', rfc: '', email: '', budget: 10000 },
+      location: { colonia: 'Coyoacán', ciudad: 'CDMX' },
+      businesses: [
+        { id: 'b1', name: 'Café El Jarocho', address: 'Centeno 13', distance: 320, type: 'coffee', status: 'red' },
+        { id: 'b2', name: 'Starbucks Coyoacán', address: 'Av. Universidad', distance: 540, type: 'coffee', status: 'green' },
+        { id: 'b3', name: 'Mercado Coyoacán', address: 'Allende 73', distance: 780, type: 'store', status: 'amber' }
+      ],
+      invoices: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    }
+
+    let state = loadState();
+
+    // ============================================================
+    // HELPERS
+    // ============================================================
+    const $ = (id) => document.getElementById(id);
+    const uid = () => Math.random().toString(36).slice(2, 10);
+    const refreshIcons = () => window.lucide && lucide.createIcons();
+
+    function initials(name) {
+      return (name || '?')
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(w => w[0])
+        .join('')
+        .toUpperCase() || '?';
+    }
+
+    function fmtMoney(n) {
+      return '$' + Number(n).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtDate(iso) {
+      const d = new Date(iso + 'T00:00:00');
+      const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+      return `${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function openModal(id) {
+      $(id).classList.add('open');
+    }
+
+    function closeModal(el) {
+      el.closest('.modal-backdrop').classList.remove('open');
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach(m => {
+      m.addEventListener('click', (e) => {
+        if (e.target === m) m.classList.remove('open');
+      });
+    });
+    document.querySelectorAll('[data-close]').forEach(b => {
+      b.addEventListener('click', (e) => closeModal(e.currentTarget));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      }
+    });
+
+    // ============================================================
+    // RENDER — Profile
+    // ============================================================
+    function renderProfile() {
+      $('profileAvatar').textContent = initials(state.profile.name);
+      $('profileName').textContent = state.profile.name || 'Mi Perfil';
+    }
+
+    $('profileBtn').addEventListener('click', () => {
+      $('pf-name').value = state.profile.name || '';
+      $('pf-rfc').value = state.profile.rfc || '';
+      $('pf-email').value = state.profile.email || '';
+      $('pf-budget').value = state.profile.budget || '';
+      openModal('profileModal');
+    });
+
+    $('profileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.profile = {
+        name: $('pf-name').value.trim(),
+        rfc: $('pf-rfc').value.trim().toUpperCase(),
+        email: $('pf-email').value.trim(),
+        budget: Number($('pf-budget').value) || 10000
+      };
+      saveState();
+      renderProfile();
+      renderBudget();
+      $('profileModal').classList.remove('open');
+    });
+
+    // ============================================================
+    // RENDER — Budget (calculado a partir de facturas)
+    // ============================================================
+    function renderBudget() {
+      const spent = state.invoices.reduce((s, i) => s + (Number(i.amount) || 0), 0);
+      const budget = state.profile.budget || 10000;
+      const remaining = Math.max(0, budget - spent);
+      const pct = Math.max(0, Math.min(100, (remaining / budget) * 100));
+      document.querySelector('.budget-value').innerHTML =
+        `${fmtMoney(remaining)} <span class="of">/ ${fmtMoney(budget)} MXN</span>`;
+      const bar = document.querySelector('.progress-bar');
+      bar.style.width = pct + '%';
+      bar.parentElement.setAttribute('aria-valuenow', Math.round(pct));
+      bar.style.background = pct < 20 ? 'var(--red-500)' : pct < 50 ? 'var(--amber-500)' : 'var(--orange-500)';
+    }
+
+    // ============================================================
+    // RENDER — Location
+    // ============================================================
+    function renderLocation() {
+      $('locDisplay').textContent = `${state.location.colonia}, ${state.location.ciudad}`;
+    }
+
+    $('locEditBtn').addEventListener('click', () => {
+      $('lc-colonia').value = state.location.colonia;
+      $('lc-ciudad').value = state.location.ciudad;
+      openModal('locModal');
+    });
+
+    $('locForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.location = {
+        colonia: $('lc-colonia').value.trim(),
+        ciudad: $('lc-ciudad').value.trim()
+      };
+      saveState();
+      renderLocation();
+      $('locModal').classList.remove('open');
+    });
+
+    // ============================================================
+    // RENDER — Businesses
+    // ============================================================
+    const ICON_MAP = { coffee: 'coffee', store: 'store', utensils: 'utensils', fuel: 'fuel', building: 'building' };
+    const STATUS_MAP = {
+      green: { cls: 'badge-green', icon: 'zap', label: 'Auto' },
+      red: { cls: 'badge-red', icon: 'x-circle', label: 'Manual' },
+      amber: { cls: 'badge-amber', icon: 'clock', label: 'Variable' }
+    };
+
+    function renderBusinesses() {
+      const list = $('bizList');
+      if (!state.businesses.length) {
+        list.innerHTML = `<li class="empty-state"><i data-lucide="map-pin-off"></i><p>Aún no hay negocios cercanos.<br>Agrega uno para empezar.</p></li>`;
+        refreshIcons();
+        return;
+      }
+      list.innerHTML = state.businesses.map(b => {
+        const s = STATUS_MAP[b.status] || STATUS_MAP.amber;
+        return `
+          <li class="biz">
+            <div class="biz-icon"><i data-lucide="${ICON_MAP[b.type] || 'building'}"></i></div>
+            <div class="biz-info">
+              <p class="biz-name">${escapeHtml(b.name)}</p>
+              <p class="biz-meta">A ${b.distance} m · ${escapeHtml(b.address)}</p>
+            </div>
+            <span class="badge ${s.cls}">
+              <i data-lucide="${s.icon}"></i>
+              ${s.label}
+            </span>
+            <button class="biz-remove" data-biz-remove="${b.id}" type="button" aria-label="Quitar negocio">
+              <i data-lucide="trash-2"></i>
+            </button>
+          </li>
+        `;
+      }).join('');
+      list.querySelectorAll('[data-biz-remove]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.businesses = state.businesses.filter(b => b.id !== btn.dataset.bizRemove);
+          saveState();
+          renderBusinesses();
+        });
+      });
+      refreshIcons();
+    }
+
+    $('bizAddBtn').addEventListener('click', () => {
+      $('bizForm').reset();
+      openModal('bizModal');
+    });
+
+    $('bizForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.businesses.push({
+        id: uid(),
+        name: $('bz-name').value.trim(),
+        address: $('bz-address').value.trim(),
+        distance: Number($('bz-distance').value),
+        type: $('bz-type').value,
+        status: $('bz-status').value
+      });
+      saveState();
+      renderBusinesses();
+      $('bizModal').classList.remove('open');
+    });
+
+    // ============================================================
+    // RENDER — Invoices
+    // ============================================================
+    const INV_STATUS = {
+      success: { cls: 'status-success', icon: 'check-circle-2', label: 'Facturado' },
+      pending: { cls: 'status-pending', icon: null, label: 'En proceso' },
+      failed: { cls: 'status-failed', icon: 'alert-circle', label: 'Requiere atención' }
+    };
+
+    function renderInvoices() {
+      const tbody = $('invoiceTbody');
+      if (!state.invoices.length) {
+        tbody.innerHTML = `<tr><td colspan="4"><div class="empty-state"><i data-lucide="inbox"></i><p>No hay facturas aún. Sube un ticket para empezar tu historial.</p></div></td></tr>`;
+        refreshIcons();
+        return;
+      }
+      const sorted = [...state.invoices].sort((a, b) => b.date.localeCompare(a.date));
+      tbody.innerHTML = sorted.map(iv => {
+        const s = INV_STATUS[iv.status] || INV_STATUS.pending;
+        const meta = [iv.rfc ? `RFC: ${escapeHtml(iv.rfc)}` : null, iv.note ? escapeHtml(iv.note) : null]
+          .filter(Boolean).join(' · ');
+        const icon = s.icon
+          ? `<i data-lucide="${s.icon}"></i>`
+          : `<span class="spinner" aria-hidden="true"></span>`;
+        return `
+          <tr>
+            <td class="col-date">${fmtDate(iv.date)}</td>
+            <td class="col-concept">
+              ${escapeHtml(iv.concept)}
+              ${meta ? `<span class="col-concept-meta">${meta}</span>` : ''}
+            </td>
+            <td class="col-amount">${fmtMoney(iv.amount)}</td>
+            <td class="col-status">
+              <span class="status-pill ${s.cls}">${icon}${s.label}</span>
+              <button class="invoice-delete" data-invoice-remove="${iv.id}" type="button" aria-label="Eliminar factura">
+                <i data-lucide="trash-2"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      tbody.querySelectorAll('[data-invoice-remove]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.invoices = state.invoices.filter(i => i.id !== btn.dataset.invoiceRemove);
+          saveState();
+          renderInvoices();
+          renderBudget();
+        });
+      });
+      refreshIcons();
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[c]);
+    }
+
+    function openInvoiceModal(prefill = {}) {
+      $('invoiceForm').reset();
+      $('iv-date').value = prefill.date || new Date().toISOString().slice(0, 10);
+      if (prefill.concept) $('iv-concept').value = prefill.concept;
+      openModal('invoiceModal');
+    }
+
+    $('invoiceForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.invoices.push({
+        id: uid(),
+        concept: $('iv-concept').value.trim(),
+        rfc: $('iv-rfc').value.trim().toUpperCase(),
+        amount: Number($('iv-amount').value) || 0,
+        date: $('iv-date').value,
+        status: $('iv-status').value,
+        note: $('iv-note').value.trim()
+      });
+      saveState();
+      renderInvoices();
+      renderBudget();
+      $('invoiceModal').classList.remove('open');
+    });
+
+    // ============================================================
+    // Dropzone — al subir un archivo, abrir modal de factura
+    // ============================================================
+    const dz = $('dropzone');
+    const fileInput = $('fileInput');
+
+    function triggerUpload() { fileInput.click(); }
+    dz.addEventListener('click', (e) => {
+      if (e.target === fileInput) return;
+      triggerUpload();
+    });
+    dz.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerUpload(); }
+    });
+
+    ['dragenter', 'dragover'].forEach(ev =>
+      dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('dragging'); })
+    );
+    ['dragleave'].forEach(ev =>
+      dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove('dragging'); })
+    );
+    dz.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dz.classList.remove('dragging');
+      const file = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) openInvoiceModal({ concept: file.name.replace(/\.[^.]+$/, '') });
+    });
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) openInvoiceModal({ concept: file.name.replace(/\.[^.]+$/, '') });
+      fileInput.value = '';
+    });
+
+    // ============================================================
+    // INIT
+    // ============================================================
+    renderProfile();
+    renderLocation();
+    renderBusinesses();
+    renderInvoices();
+    renderBudget();
+    refreshIcons();
+  </script>
+</body>
+
+</html>
